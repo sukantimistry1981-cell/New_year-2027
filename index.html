@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120923">
+<title>A Little New Year Surprise</title>
+<style>
+:root{--gold:#ffd889;--pink:#ff4fa2;--purple:#8d55ff;--ink:#120923}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:#fff}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 75%,#552080 0%,#261044 38%,#10091f 78%,#080611 100%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.38) 100%)}
+.app{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.scene{display:none;width:min(760px,100%);min-height:75vh;text-align:center;align-items:center;justify-content:center;flex-direction:column;animation:rise .8s ease both}
+.scene.active{display:flex}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e7c8ff;margin-bottom:18px}
+h1{font-size:clamp(2.2rem,7vw,4.7rem);line-height:1.05;font-weight:normal;margin:0 0 18px;text-shadow:0 0 24px #bd7aff66}
+h1 em{color:var(--gold);font-style:italic}
+p{font:15px/1.8 Arial,sans-serif;color:#e8dff3;max-width:540px;margin:8px auto}
+button{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(110deg,#ffb64d,#ff4e9a);color:#260c2c;font-weight:700;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 28px #ff4e9a45;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.primary{margin-top:25px}
+.name-input{width:min(330px,90%);margin-top:20px;padding:14px 17px;border-radius:12px;border:1px solid #d6a7ff66;background:#1c1030;color:#fff;text-align:center;font-size:16px}
+.name-input::placeholder{color:#bda8d1}
+.gift-wrap{position:relative;width:190px;height:165px;margin:36px auto 10px;cursor:pointer;filter:drop-shadow(0 18px 25px #0008);animation:bob 3s ease-in-out infinite}
+.gift-box{position:absolute;bottom:0;left:12px;width:166px;height:105px;border-radius:8px 8px 15px 15px;background:linear-gradient(135deg,#ff6db4,#d91676);border:2px solid #ffb4d7}
+.gift-lid{position:absolute;top:35px;left:4px;width:182px;height:35px;border-radius:8px;background:linear-gradient(135deg,#ff8cc7,#e52b83);border:2px solid #ffc1df;z-index:2;transition:transform .8s}
+.ribbon-v{position:absolute;left:78px;top:35px;bottom:0;width:34px;background:linear-gradient(90deg,#ffe2a0,#fff1c8,#e7a84b);z-index:3}
+.ribbon-h{position:absolute;left:4px;top:82px;width:182px;height:24px;background:linear-gradient(#ffe7aa,#dca34a);z-index:3}
+.bow{position:absolute;top:7px;left:68px;width:55px;height:37px;z-index:4}
+.bow:before,.bow:after{content:"";position:absolute;width:33px;height:25px;border:8px solid #ffe0a0;border-radius:70% 70% 10% 70%;transform:rotate(25deg)}
+.bow:after{right:-7px;transform:scaleX(-1) rotate(25deg)}
+.gift-wrap.open .gift-lid{transform:translate(-15px,-65px) rotate(-18deg)}
+.gift-wrap.open{animation:none}
+.hint{font:12px Arial,sans-serif;letter-spacing:2px;color:#d9b7f7;text-transform:uppercase;margin-top:20px}
+.panel{width:min(590px,100%);padding:32px 25px;border:1px solid #e6c6ff38;border-radius:22px;background:linear-gradient(145deg,#291441d9,#140b2be8);box-shadow:0 20px 70px #0006,inset 0 1px #fff2}
+.panel h2{font-size:clamp(1.7rem,5vw,2.7rem);font-weight:normal;margin:4px 0 15px}
+.panel h2 em{color:var(--gold)}
+.divider{width:65px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
+.note{font:italic 18px/1.8 Georgia,serif;color:#f7eafa}
+.photo-frame{width:190px;height:225px;padding:10px 10px 30px;background:#fff;transform:rotate(-4deg);margin:25px auto 28px;box-shadow:0 15px 35px #0008}
+.photo-frame img{width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#c9a8d8,#40305e)}
+.photo-placeholder{height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#c9a8d8,#40305e);color:#fff;font:13px Arial,sans-serif}
+.small{font-size:12px;color:#cdb9dc}
+.glasses{font-size:62px;margin:15px 0;filter:drop-shadow(0 0 16px #ffd88966)}
+.final-stars{font-size:30px;letter-spacing:15px;color:var(--gold);margin:15px 0}
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.secondary{background:transparent;color:#f7dcff;border:1px solid #d9a9ff77;box-shadow:none}
+footer{position:fixed;bottom:12px;left:0;right:0;text-align:center;z-index:2;font:10px Arial,sans-serif;letter-spacing:2px;color:#bba6cc88}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@media(max-width:480px){.scene{min-height:78vh}.panel{padding:27px 18px}.app{padding:22px 13px}p{font-size:14px}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main class="app">
+  <section class="scene active" id="welcome">
+    <div class="eyebrow">A little surprise is waiting</div>
+    <h1>For <em id="welcomeName">Someone Special</em></h1>
+    <p>Some moments deserve more than a message. I made a tiny universe of wishes just for you.</p>
+    <input class="name-input" id="nameInput" maxlength="28" placeholder="Enter a name (optional)" aria-label="Recipient name">
+    <button class="primary" onclick="startGift()">Open your surprise ✦</button>
+  </section>
+
+  <section class="scene" id="gift">
+    <div class="eyebrow">A gift from the stars</div>
+    <h1>Something <em>special</em> for you</h1>
+    <div class="gift-wrap" id="giftBox" onclick="openGift()" role="button" tabindex="0" aria-label="Open the gift">
+      <div class="gift-lid"></div><div class="bow"></div><div class="gift-box"></div><div class="ribbon-v"></div><div class="ribbon-h"></div>
+    </div>
+    <div class="hint">Tap the gift to open it</div>
+  </section>
+
+  <section class="scene" id="message">
+    <div class="panel">
+      <div class="eyebrow">A note for you</div>
+      <h2>Dear <em class="recipient">Someone Special</em>,</h2>
+      <div class="divider"></div>
+      <p class="note">May the coming year bring you bright ideas, peaceful days, new adventures, and countless reasons to smile.</p>
+      <p>Whatever this year brings, I hope you keep believing in the good things ahead.</p>
+      <button class="primary" onclick="showScene('memory')">A little memory →</button>
+    </div>
+  </section>
+
+  <section class="scene" id="memory">
+    <div class="eyebrow">A moment to remember</div>
+    <h1>More of the <em>good times</em></h1>
+    <div class="photo-frame">
+      <div class="photo-placeholder" id="photoPlaceholder">Your favourite photo goes here</div>
+      <img id="memoryPhoto" alt="A favourite memory" hidden>
+    </div>
+    <p>Every little moment can become a beautiful memory.</p>
+    <p class="small">To add your own photo, replace the photo placeholder in the code with your image.</p>
+    <button class="primary" onclick="showScene('toast')">One more surprise →</button>
+  </section>
+
+  <section class="scene" id="toast">
+    <div class="eyebrow">A toast to new beginnings</div>
+    <div class="glasses">🥂</div>
+    <h1>Here's to a <em>brighter year</em></h1>
+    <p>To new beginnings, brave dreams, kind people, and moments worth remembering.</p>
+    <button class="primary" onclick="showScene('final')">Make a wish ✨</button>
+  </section>
+
+  <section class="scene" id="final">
+    <div class="final-stars">✦ ✧ ✦</div>
+    <div class="eyebrow">A brand new chapter begins</div>
+    <h1>Happy New Year,<br><em class="recipient">Someone Special</em>!</h1>
+    <p>May your year sparkle with happiness, discovery, and wonderful surprises.</p>
+    <div class="controls">
+      <button onclick="confettiBurst()">Celebrate ✨</button>
+      <button class="secondary" onclick="showScene('welcome')">Replay from start</button>
+    </div>
+    <p class="small" style="margin-top:30px">Made with good wishes • 2027</p>
+  </section>
+</main>
+<footer>MADE TO MAKE A MOMENT SPECIAL</footer>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+function showScene(id){
+  scenes.forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function setName(){
+  const value=document.getElementById('nameInput').value.trim();
+  const name=value || 'Someone Special';
+  document.getElementById('welcomeName').textContent=name;
+  document.querySelectorAll('.recipient').forEach(el=>el.textContent=name);
+}
+function startGift(){setName();showScene('gift')}
+function openGift(){
+  const box=document.getElementById('giftBox');
+  box.classList.add('open');
+  setTimeout(()=>showScene('message'),850);
+}
+document.getElementById('giftBox').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}
+});
+// Starfield background
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+let stars=[];
+function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;
+  canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  stars=Array.from({length:Math.floor(innerWidth*innerHeight/3500)},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*1.5+.25,a:Math.random()*.65+.2,
+    speed:Math.random()*.012+.003,phase:Math.random()*6.28
+  }));
+}
+function draw(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  const t=Date.now()/700;
+  for(const s of stars){
+    const alpha=s.a*(.55+.45*Math.sin(t*s.speed*50+s.phase));
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,232,255,${alpha})`;ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize',resize);resize();draw();
+// Small celebratory sparkle burst
+function confettiBurst(){
+  const emojis=['✦','✧','✨','⭐','💫'];
+  for(let i=0;i<38;i++){
+    const el=document.createElement('span');
+    el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    Object.assign(el.style,{position:'fixed',left:(Math.random()*100)+'vw',top:'-30px',
+      zIndex:10,pointerEvents:'none',fontSize:(14+Math.random()*18)+'px',
+      color:'#ffdc91',transition:'transform 2.6s ease-in,opacity 2.6s'});
+    document.body.appendChild(el);
+    requestAnimationFrame(()=>{el.style.transform=`translate(${(Math.random()-.5)*180}px,${innerHeight+80}px) rotate(${Math.random()*500}deg)`;el.style.opacity='0'});
+    setTimeout(()=>el.remove(),2800);
+  }
+}
+</script>
+</body>
+</html>
